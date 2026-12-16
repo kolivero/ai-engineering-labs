@@ -1,0 +1,391 @@
+{
+  "run_id": "20261216T202507Z_claude-haiku-5-5",
+  "timestamp": "2026-12-16T20:25:07.628012+00:00",
+  "model": "claude-haiku-5-5",
+  "git": {
+    "commit": "f866084",
+    "files_uncommitted": true
+  },
+  "test_cases": {
+    "file": "test_cases_reviews.csv",
+    "hash": "e9f86bd1",
+    "count": 10
+  },
+  "prompts_file": "prompts.toml",
+  "prompts": {
+    "v1_basic": {
+      "hash": "4bee7c6f",
+      "text": "Classify the sentiment: positive, negative, or neutral"
+    },
+    "v2_cot": {
+      "hash": "bb7e5ae0",
+      "text": "Analyze the review step by step:\n1. Identify positive words\n2. Identify negative words\n3. Determine overall sentiment\n\nReturn only: positive, negative, or neutral"
+    },
+    "v3_detailed": {
+      "hash": "0d15109d",
+      "text": "You are a sentiment analysis expert for hospitality reviews.\nClassify sentiment considering:\n- Overall tone and mood\n- Specific complaints or praise\n- Mixed sentiments (resolve to strongest)\n\nReturn only the sentiment: positive, negative, or neutral"
+    }
+  },
+  "results": [
+    {
+      "test_id": "review_1",
+      "prompt_name": "v1_basic",
+      "model": "claude-haiku-5-5",
+      "input": "Amazing place, would stay again",
+      "output": "Positive",
+      "expected": "positive",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:24:45.224853"
+    },
+    {
+      "test_id": "review_2",
+      "prompt_name": "v1_basic",
+      "model": "claude-haiku-5-5",
+      "input": "Terrible experience",
+      "output": "Negative",
+      "expected": "negative",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:24:45.741751"
+    },
+    {
+      "test_id": "review_3",
+      "prompt_name": "v1_basic",
+      "model": "claude-haiku-5-5",
+      "input": "It was fine",
+      "output": "**Neutral**\n\n\"It was fine\" expresses mild acceptance without enthusiasm or strong dissatisfaction, so it falls in the neutral category.",
+      "expected": "neutral",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.9,
+      "score": 0.45,
+      "timestamp": "2026-12-16T15:24:46.360547"
+    },
+    {
+      "test_id": "review_4",
+      "prompt_name": "v1_basic",
+      "model": "claude-haiku-5-5",
+      "input": "Great views but wifi was slow",
+      "output": "Mixed, leaning negative. The reviewer praises the views (\"Great views\") but criticizes the slow wifi. If you need a single label from the three options, the answer is **negative**, since the complaint is the more pointed part of the statement.",
+      "expected": "positive",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.0,
+      "score": 0.0,
+      "timestamp": "2026-12-16T15:24:47.405460"
+    },
+    {
+      "test_id": "review_5",
+      "prompt_name": "v1_basic",
+      "model": "claude-haiku-5-5",
+      "input": "Rude host but clean place",
+      "output": "Mixed (leaning negative). The host is described negatively as rude, while the place is praised as clean. If forced to pick one of the three labels, **negative** is the closest, since the complaint about the host is the stronger sentiment.",
+      "expected": "negative",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.9,
+      "score": 0.45,
+      "timestamp": "2026-12-16T15:24:48.354125"
+    },
+    {
+      "test_id": "review_6",
+      "prompt_name": "v1_basic",
+      "model": "claude-haiku-5-5",
+      "input": "Beautiful listing, bad communication",
+      "output": "Mixed. The sentiment is split: \"Beautiful listing\" is positive, and \"bad communication\" is negative.\n\nIf you need a single label, it's most likely **negative**, since the complaint about communication is the closing point and tends to weigh more heavily in reviews like this.",
+      "expected": "positive",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.5,
+      "score": 0.25,
+      "timestamp": "2026-12-16T15:24:49.385484"
+    },
+    {
+      "test_id": "review_7",
+      "prompt_name": "v1_basic",
+      "model": "claude-haiku-5-5",
+      "input": "Perfect location and very friendly host",
+      "output": "Positive",
+      "expected": "positive",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:24:49.954575"
+    },
+    {
+      "test_id": "review_8",
+      "prompt_name": "v1_basic",
+      "model": "claude-haiku-5-5",
+      "input": "Dirty and smelly rooms",
+      "output": "Negative",
+      "expected": "negative",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:24:50.638903"
+    },
+    {
+      "test_id": "review_9",
+      "prompt_name": "v1_basic",
+      "model": "claude-haiku-5-5",
+      "input": "Not bad, acceptable for the price",
+      "output": "Neutral\n\nThe phrase \"Not bad, acceptable for the price\" is lukewarm. \"Not bad\" leans slightly positive, but \"acceptable for the price\" signals only modest satisfaction, with no real enthusiasm or strong criticism.",
+      "expected": "neutral",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.5,
+      "score": 0.25,
+      "timestamp": "2026-12-16T15:24:51.408810"
+    },
+    {
+      "test_id": "review_10",
+      "prompt_name": "v1_basic",
+      "model": "claude-haiku-5-5",
+      "input": "Love the decor but the bed was uncomfortable",
+      "output": "Mixed. The sentence has both positive sentiment (\"Love the decor\") and negative sentiment (\"the bed was uncomfortable\"), so it doesn't fall cleanly into one category. If you must pick one, it leans negative because the complaint about the bed is the stronger, more specific criticism, but the overall tone is mixed.",
+      "expected": "positive",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.5,
+      "score": 0.25,
+      "timestamp": "2026-12-16T15:24:52.478477"
+    },
+    {
+      "test_id": "review_1",
+      "prompt_name": "v2_cot",
+      "model": "claude-haiku-5-5",
+      "input": "Amazing place, would stay again",
+      "output": "positive",
+      "expected": "positive",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:24:53.403435"
+    },
+    {
+      "test_id": "review_2",
+      "prompt_name": "v2_cot",
+      "model": "claude-haiku-5-5",
+      "input": "Terrible experience",
+      "output": "negative",
+      "expected": "negative",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:24:53.878684"
+    },
+    {
+      "test_id": "review_3",
+      "prompt_name": "v2_cot",
+      "model": "claude-haiku-5-5",
+      "input": "It was fine",
+      "output": "neutral",
+      "expected": "neutral",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:24:54.582273"
+    },
+    {
+      "test_id": "review_4",
+      "prompt_name": "v2_cot",
+      "model": "claude-haiku-5-5",
+      "input": "Great views but wifi was slow",
+      "output": "neutral",
+      "expected": "positive",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.0,
+      "score": 0.0,
+      "timestamp": "2026-12-16T15:24:56.045277"
+    },
+    {
+      "test_id": "review_5",
+      "prompt_name": "v2_cot",
+      "model": "claude-haiku-5-5",
+      "input": "Rude host but clean place",
+      "output": "Negative",
+      "expected": "negative",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:24:56.568601"
+    },
+    {
+      "test_id": "review_6",
+      "prompt_name": "v2_cot",
+      "model": "claude-haiku-5-5",
+      "input": "Beautiful listing, bad communication",
+      "output": "neutral",
+      "expected": "positive",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.0,
+      "score": 0.0,
+      "timestamp": "2026-12-16T15:24:58.010489"
+    },
+    {
+      "test_id": "review_7",
+      "prompt_name": "v2_cot",
+      "model": "claude-haiku-5-5",
+      "input": "Perfect location and very friendly host",
+      "output": "positive",
+      "expected": "positive",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:24:58.595994"
+    },
+    {
+      "test_id": "review_8",
+      "prompt_name": "v2_cot",
+      "model": "claude-haiku-5-5",
+      "input": "Dirty and smelly rooms",
+      "output": "negative",
+      "expected": "negative",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:24:59.153277"
+    },
+    {
+      "test_id": "review_9",
+      "prompt_name": "v2_cot",
+      "model": "claude-haiku-5-5",
+      "input": "Not bad, acceptable for the price",
+      "output": "",
+      "expected": "neutral",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.0,
+      "score": 0.0,
+      "timestamp": "2026-12-16T15:25:00.671393"
+    },
+    {
+      "test_id": "review_10",
+      "prompt_name": "v2_cot",
+      "model": "claude-haiku-5-5",
+      "input": "Love the decor but the bed was uncomfortable",
+      "output": "neutral",
+      "expected": "positive",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.0,
+      "score": 0.0,
+      "timestamp": "2026-12-16T15:25:01.910283"
+    },
+    {
+      "test_id": "review_1",
+      "prompt_name": "v3_detailed",
+      "model": "claude-haiku-5-5",
+      "input": "Amazing place, would stay again",
+      "output": "positive",
+      "expected": "positive",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:25:02.511518"
+    },
+    {
+      "test_id": "review_2",
+      "prompt_name": "v3_detailed",
+      "model": "claude-haiku-5-5",
+      "input": "Terrible experience",
+      "output": "negative",
+      "expected": "negative",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:25:03.014054"
+    },
+    {
+      "test_id": "review_3",
+      "prompt_name": "v3_detailed",
+      "model": "claude-haiku-5-5",
+      "input": "It was fine",
+      "output": "neutral",
+      "expected": "neutral",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:25:03.695616"
+    },
+    {
+      "test_id": "review_4",
+      "prompt_name": "v3_detailed",
+      "model": "claude-haiku-5-5",
+      "input": "Great views but wifi was slow",
+      "output": "Mixed",
+      "expected": "positive",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.0,
+      "score": 0.0,
+      "timestamp": "2026-12-16T15:25:04.273780"
+    },
+    {
+      "test_id": "review_5",
+      "prompt_name": "v3_detailed",
+      "model": "claude-haiku-5-5",
+      "input": "Rude host but clean place",
+      "output": "Negative",
+      "expected": "negative",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:25:04.935336"
+    },
+    {
+      "test_id": "review_6",
+      "prompt_name": "v3_detailed",
+      "model": "claude-haiku-5-5",
+      "input": "Beautiful listing, bad communication",
+      "output": "negative",
+      "expected": "positive",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.0,
+      "score": 0.0,
+      "timestamp": "2026-12-16T15:25:05.535479"
+    },
+    {
+      "test_id": "review_7",
+      "prompt_name": "v3_detailed",
+      "model": "claude-haiku-5-5",
+      "input": "Perfect location and very friendly host",
+      "output": "positive",
+      "expected": "positive",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:25:06.129248"
+    },
+    {
+      "test_id": "review_8",
+      "prompt_name": "v3_detailed",
+      "model": "claude-haiku-5-5",
+      "input": "Dirty and smelly rooms",
+      "output": "negative",
+      "expected": "negative",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:25:06.725789"
+    },
+    {
+      "test_id": "review_9",
+      "prompt_name": "v3_detailed",
+      "model": "claude-haiku-5-5",
+      "input": "Not bad, acceptable for the price",
+      "output": "neutral",
+      "expected": "neutral",
+      "exact_match": 1.0,
+      "semantic_similarity": 1.0,
+      "score": 1.0,
+      "timestamp": "2026-12-16T15:25:07.167458"
+    },
+    {
+      "test_id": "review_10",
+      "prompt_name": "v3_detailed",
+      "model": "claude-haiku-5-5",
+      "input": "Love the decor but the bed was uncomfortable",
+      "output": "Mixed",
+      "expected": "positive",
+      "exact_match": 0.0,
+      "semantic_similarity": 0.0,
+      "score": 0.0,
+      "timestamp": "2026-12-16T15:25:07.626773"
+    }
+  ]
+}

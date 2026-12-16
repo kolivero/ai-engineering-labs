@@ -89,6 +89,18 @@ cat > "$project_dir/.env.example" <<'EOF'
 # Do not put real secrets in this file.
 EOF
 
+# Keep this lab's local secrets and build artifacts out of Git,
+# even when it is copied out of the monorepo.
+cat > "$project_dir/.gitignore" <<'EOF'
+.env
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+EOF
+
 cat > "$project_dir/src/$package_name/__init__.py" <<EOF
 """$name learning lab."""
 EOF

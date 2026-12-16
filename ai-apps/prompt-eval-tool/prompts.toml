@@ -1,0 +1,28 @@
+# System prompts to compare. Each entry under [prompts] is "name = text".
+# - Edit a prompt to change it, or add a new entry to test another one.
+# - Every prompt is run against every row of the test cases CSV.
+# - Names show up in results, so keep them short and unique (v4_examples, ...).
+# - Use ''' ... ''' for multi-line text. Leading/trailing whitespace is trimmed.
+
+[prompts]
+
+v1_basic = "Classify the sentiment: positive, negative, or neutral"
+
+v2_cot = '''
+Analyze the review step by step:
+1. Identify positive words
+2. Identify negative words
+3. Determine overall sentiment
+
+Return only: positive, negative, or neutral
+'''
+
+v3_detailed = '''
+You are a sentiment analysis expert for hospitality reviews.
+Classify sentiment considering:
+- Overall tone and mood
+- Specific complaints or praise
+- Mixed sentiments (resolve to strongest)
+
+Return only the sentiment: positive, negative, or neutral
+'''

@@ -1,0 +1,30 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "prompt-eval-tool"
+version = "0.1.0"
+description = "A learning lab in the AI engineering monorepo"
+requires-python = ">=3.11"
+dependencies = [
+    "openai",
+    "anthropic",
+    "python-dotenv",
+    "click",
+    "tenacity",
+    "pandas>=2.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+prompt_eval_tool = ["report_template.html"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
